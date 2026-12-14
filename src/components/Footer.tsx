@@ -11,7 +11,7 @@ export function Footer() {
               <Link href="/" className="hover:text-white">
                 All
               </Link>
-              <Link href="/" className="hover:text-white">
+              <Link href="/?category=Electronics" className="hover:text-white">
                 Electronics
               </Link>
             </div>
