@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="watchStrap" x1="95" y1="16" x2="145" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#374151" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="120" cy="158" rx="44" ry="7" fill="#E2E8F0" opacity="0.65" />
+  <path d="M96 20H144L140 54H100L96 20Z" fill="url(#watchStrap)" />
+  <path d="M100 126H140L144 160H96L100 126Z" fill="url(#watchStrap)" />
+  <rect x="152" y="72" width="6" height="18" rx="3" fill="#4B5563" />
+  <rect x="84" y="48" width="72" height="84" rx="18" fill="#1F2937" stroke="#4B5563" stroke-width="2" />
+  <rect x="92" y="56" width="56" height="68" rx="13" fill="#0F172A" />
+  <circle cx="120" cy="90" r="21" stroke="#334155" stroke-width="1.5" />
+  <path d="M120 90V75M120 90L131 97" stroke="#E2E8F0" stroke-width="2.5" stroke-linecap="round" />
+  <circle cx="120" cy="90" r="2.5" fill="#60A5FA" />
+</svg>

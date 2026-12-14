@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" fill="none">
+  <defs>
+    <linearGradient id="shoeUpper" x1="40" y1="45" x2="185" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4B5563" />
+      <stop offset="100%" stop-color="#1F2937" />
+    </linearGradient>
+    <linearGradient id="shoeSole" x1="35" y1="120" x2="205" y2="145" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#E2E8F0" />
+    </linearGradient>
+  </defs>
+  <ellipse cx="122" cy="146" rx="82" ry="11" fill="#E2E8F0" opacity="0.65" />
+  <path
+    d="M42 115C38 103 42 86 52 72C57 66 64 74 74 74C86 74 96 58 108 46C113 41 120 44 126 52C140 70 162 84 190 92C202 95 206 105 203 114L42 115Z"
+    fill="url(#shoeUpper)"
+  />
+  <path
+    d="M114 54L132 69M121 63L140 77M129 72L147 84"
+    stroke="#9CA3AF"
+    stroke-width="2.5"
+    stroke-linecap="round"
+  />
+  <path
+    d="M39 113C37 123 42 134 55 136C96 141 148 139 194 126C205 123 209 113 203 106C165 117 98 119 39 113Z"
+    fill="url(#shoeSole)"
+    stroke="#CBD5E1"
+    stroke-width="1.5"
+  />
+  <path
+    d="M49 135C95 142 149 140 196 126"
+    stroke="#334155"
+    stroke-width="3"
+    stroke-linecap="round"
+  />
+</svg>

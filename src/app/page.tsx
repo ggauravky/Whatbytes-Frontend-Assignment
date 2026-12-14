@@ -1,27 +1,23 @@
-import Link from "next/link";
+import { ProductCard } from "@/components/ProductCard";
+import { Sidebar } from "@/components/Sidebar";
+import { products } from "@/data/products";
 
 export default function HomePage() {
   return (
-    <section className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight">Storefront</h1>
-      <p className="text-sm text-gray-600">
-        Project initialized. Product listing and filtering features will be
-        implemented here.
-      </p>
-      <div className="flex gap-4 text-sm">
-        <Link
-          href="/product/1"
-          className="text-primary underline-offset-4 hover:underline"
-        >
-          Sample Product Route
-        </Link>
-        <Link
-          href="/cart"
-          className="text-primary underline-offset-4 hover:underline"
-        >
-          Cart Route
-        </Link>
-      </div>
-    </section>
+    <div className="flex flex-col gap-6 md:flex-row md:items-start">
+      <Sidebar />
+
+      <section className="flex-1">
+        <h1 className="mb-5 text-2xl font-bold tracking-tight text-[#1C4166]">
+          Product Listing
+        </h1>
+
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }

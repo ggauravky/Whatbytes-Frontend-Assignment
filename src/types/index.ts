@@ -1,10 +1,14 @@
+export type ProductCategory = "Electronics" | "Clothing" | "Home";
+
 export interface Product {
   id: string;
   name: string;
   description: string;
   price: number;
-  category: string;
+  category: ProductCategory;
   image: string;
+  rating: number;
+  featured?: boolean;
 }
 
 export interface CartItem {

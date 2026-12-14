@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import "./globals.css";
 
@@ -7,7 +8,7 @@ export const metadata: Metadata = {
     default: "Whatbytes Store",
     template: "%s | Whatbytes Store",
   },
-  description: "Frontend Developer Intern assignment storefront scaffold.",
+  description: "Frontend Developer Intern assignment storefront.",
 };
 
 export default function RootLayout({
@@ -22,6 +23,7 @@ export default function RootLayout({
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
           {children}
         </main>
+        <Footer />
       </body>
     </html>
   );
