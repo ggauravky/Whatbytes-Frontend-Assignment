@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Search, ShoppingCart } from "lucide-react";
+import { useCartHydrated, useCartStore } from "@/store/cartStore";
 import {
   buildFilterUrl,
   parseFilters,
@@ -90,6 +91,31 @@ function SearchBarFallback() {
   );
 }
 
+function HeaderCartLink() {
+  const hydrated = useCartHydrated();
+  const totalQuantity = useCartStore((state) =>
+    state.items.reduce((sum, item) => sum + item.quantity, 0),
+  );
+
+  return (
+    <Link
+      href="/cart"
+      className="order-2 inline-flex items-center gap-2 rounded-lg bg-[#002B5A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#002045] sm:order-3"
+    >
+      <ShoppingCart className="h-4 w-4" aria-hidden="true" />
+      <span>Cart</span>
+      {hydrated && totalQuantity > 0 && (
+        <span
+          aria-label={`${totalQuantity} items in cart`}
+          className="inline-flex min-w-5 items-center justify-center rounded-full bg-white px-1.5 py-0.5 text-xs font-bold leading-none text-[#002B5A]"
+        >
+          {totalQuantity}
+        </span>
+      )}
+    </Link>
+  );
+}
+
 export function Header() {
   return (
     <header className="bg-[#0758A8] text-white">
@@ -105,13 +131,7 @@ export function Header() {
           <SearchBarField />
         </Suspense>
 
-        <Link
-          href="/cart"
-          className="order-2 inline-flex items-center gap-2 rounded-lg bg-[#002B5A] px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#002045] sm:order-3"
-        >
-          <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-          <span>Cart</span>
-        </Link>
+        <HeaderCartLink />
       </div>
     </header>
   );

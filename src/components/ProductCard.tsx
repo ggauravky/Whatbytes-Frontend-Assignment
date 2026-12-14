@@ -1,6 +1,10 @@
+"use client";
+
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Star } from "lucide-react";
+import { StarRating } from "@/components/StarRating";
+import { useCartStore } from "@/store/cartStore";
 import type { Product } from "@/types";
 import { formatPrice } from "@/utils/format";
 
@@ -9,21 +13,33 @@ interface ProductCardProps {
 }
 
 export function ProductCard({ product }: ProductCardProps) {
-  const filledStars = Math.round(product.rating);
+  const addItem = useCartStore((state) => state.addItem);
+  const [added, setAdded] = useState(false);
+
+  useEffect(() => {
+    if (!added) return;
+    const timer = window.setTimeout(() => setAdded(false), 1200);
+    return () => window.clearTimeout(timer);
+  }, [added]);
+
+  function handleAddToCart() {
+    addItem(product);
+    setAdded(true);
+  }
 
   if (product.featured) {
     return (
       <article className="flex flex-col gap-6 rounded-xl border border-slate-100 bg-white p-6 shadow-sm sm:col-span-2 sm:flex-row sm:items-center">
         <Link
           href={`/product/${product.id}`}
-          className="flex items-center justify-center sm:w-1/2"
+          className="flex items-center justify-center rounded-lg bg-white sm:w-1/2"
         >
           <Image
             src={product.image}
             alt={product.name}
-            width={220}
-            height={320}
-            className="h-56 w-auto object-contain sm:h-64"
+            width={300}
+            height={360}
+            className="h-56 w-auto object-contain mix-blend-multiply sm:h-64"
           />
         </Link>
 
@@ -38,21 +54,8 @@ export function ProductCard({ product }: ProductCardProps) {
             {formatPrice(product.price)}
           </p>
 
-          <div
-            className="mt-2 flex items-center gap-1"
-            aria-label={`Rated ${product.rating} out of 5`}
-          >
-            {[1, 2, 3, 4, 5].map((star) => (
-              <Star
-                key={star}
-                className={
-                  star <= filledStars
-                    ? "h-4 w-4 fill-[#1C4166] text-[#1C4166]"
-                    : "h-4 w-4 fill-slate-200 text-slate-200"
-                }
-                aria-hidden="true"
-              />
-            ))}
+          <div className="mt-2">
+            <StarRating rating={product.rating} />
           </div>
 
           <p className="mt-3 text-xs leading-relaxed text-slate-600">
@@ -68,9 +71,10 @@ export function ProductCard({ product }: ProductCardProps) {
 
           <button
             type="button"
+            onClick={handleAddToCart}
             className="mt-5 w-full cursor-pointer rounded-lg bg-[#0758A8] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#054A8F] sm:w-auto sm:min-w-[180px]"
           >
-            Add to Cart
+            {added ? "Added!" : "Add to Cart"}
           </button>
         </div>
       </article>
@@ -86,15 +90,15 @@ export function ProductCard({ product }: ProductCardProps) {
         <Image
           src={product.image}
           alt={product.name}
-          width={240}
-          height={180}
-          className="h-full w-full object-contain"
+          width={280}
+          height={210}
+          className="h-full w-full object-contain mix-blend-multiply"
         />
       </Link>
 
       <Link
         href={`/product/${product.id}`}
-        className="text-sm font-semibold leading-snug text-slate-900 hover:text-[#0758A8]"
+        className="min-h-[2.5rem] text-sm font-semibold leading-snug text-slate-900 hover:text-[#0758A8]"
       >
         {product.name}
       </Link>
@@ -105,9 +109,10 @@ export function ProductCard({ product }: ProductCardProps) {
 
       <button
         type="button"
+        onClick={handleAddToCart}
         className="mt-auto w-full cursor-pointer rounded-lg bg-[#0758A8] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#054A8F]"
       >
-        Add to Cart
+        {added ? "Added!" : "Add to Cart"}
       </button>
     </article>
   );
