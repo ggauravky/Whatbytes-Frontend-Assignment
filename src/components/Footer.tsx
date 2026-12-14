@@ -38,7 +38,9 @@ export function Footer() {
             <h2 className="text-base font-bold">Follow Us</h2>
             <div className="mt-3 flex items-center gap-3">
               <a
-                href="#facebook"
+                href="https://facebook.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Facebook"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0752A0] text-white transition-colors hover:bg-[#0B66C3]"
               >
@@ -52,7 +54,9 @@ export function Footer() {
               </a>
 
               <a
-                href="#twitter"
+                href="https://x.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Twitter"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0752A0] text-white transition-colors hover:bg-[#0B66C3]"
               >
@@ -66,7 +70,9 @@ export function Footer() {
               </a>
 
               <a
-                href="#instagram"
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
                 className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0752A0] text-white transition-colors hover:bg-[#0B66C3]"
               >

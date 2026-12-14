@@ -32,6 +32,7 @@ export function Sidebar({
 
   const sliderValue =
     maxPrice === null ? SLIDER_MAX : Math.min(maxPrice, SLIDER_MAX);
+  const sliderPercent = (sliderValue / SLIDER_MAX) * 100;
   const priceInputValue = priceDraft ?? String(maxPrice ?? PRICE_INPUT_MAX);
 
   function handleSliderChange(nextValue: number) {
@@ -98,6 +99,9 @@ export function Sidebar({
             max={SLIDER_MAX}
             value={sliderValue}
             onChange={(e) => handleSliderChange(Number(e.target.value))}
+            style={{
+              background: `linear-gradient(to right, #ffffff ${sliderPercent}%, rgba(255, 255, 255, 0.35) ${sliderPercent}%)`,
+            }}
             className="price-slider mt-3"
           />
           <div className="mt-1.5 flex items-center justify-between text-xs text-white/90">
