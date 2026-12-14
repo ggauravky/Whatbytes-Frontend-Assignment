@@ -4,7 +4,7 @@ Responsive e-commerce storefront built with Next.js App Router, TypeScript, Tail
 
 ## Live Demo
 
-- Live URL: [https://your-vercel-deployment-url.vercel.app](https://your-vercel-deployment-url.vercel.app) *(placeholder — update after deploying to Vercel)*
+- Live URL: [https://whatbytes-frontend-assignment-gamma.vercel.app](https://whatbytes-frontend-assignment-gamma.vercel.app)
 
 ## Features
 
