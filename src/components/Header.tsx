@@ -122,9 +122,29 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:flex-nowrap sm:gap-6 sm:px-6">
         <Link
           href="/"
-          className="text-2xl font-bold tracking-tight text-white"
+          className="inline-flex items-center gap-2.5 text-white"
         >
-          Logo
+          <svg
+            viewBox="0 0 28 22"
+            className="h-5 w-auto shrink-0"
+            aria-hidden="true"
+          >
+            <polygon
+              points="6.3,20 10.7,20 16.2,2 11.8,2"
+              fill="#FFFFFF"
+              fillOpacity="0.72"
+            />
+            <polygon
+              points="17.3,20 21.7,20 27.2,2 22.8,2"
+              fill="#FFFFFF"
+              fillOpacity="0.72"
+            />
+            <polygon points="0.8,2 5.2,2 10.7,20 6.3,20" fill="#FFFFFF" />
+            <polygon points="11.8,2 16.2,2 21.7,20 17.3,20" fill="#FFFFFF" />
+          </svg>
+          <span className="text-xl font-bold tracking-[-0.03em]">
+            Whatbytes
+          </span>
         </Link>
 
         <Suspense fallback={<SearchBarFallback />}>
