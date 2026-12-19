@@ -3,20 +3,26 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Search, ShoppingCart, X } from "lucide-react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { useCartHydrated, useCartStore } from "@/store/cartStore";
+import { useWishlistHydrated, useWishlistStore } from "@/store/wishlistStore";
 import {
   buildFilterUrl,
   parseFilters,
   updateUrlFilters,
 } from "@/utils/filters";
 
-function SearchBarField() {
+const NAV_LINKS = [
+  { href: "/", label: "Shop" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+function SearchBarField({ onNavigate }: { onNavigate?: () => void }) {
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const filters = parseFilters(searchParams);
-
   const [draftSearch, setDraftSearch] = useState<string | null>(null);
 
   useEffect(() => {
@@ -53,6 +59,7 @@ function SearchBarField() {
     event.preventDefault();
     const nextFilters = { ...filters, search: inputValue };
     setDraftSearch(null);
+    onNavigate?.();
 
     if (pathname === "/") {
       updateUrlFilters(nextFilters, "replace");
@@ -62,13 +69,10 @@ function SearchBarField() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      role="search"
-      className="order-3 relative w-full sm:order-2 sm:max-w-md sm:flex-1"
-    >
+    <form onSubmit={handleSubmit} role="search" className="relative w-full">
       <Search
-        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/75"
+        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6470]"
+        strokeWidth={1.75}
         aria-hidden="true"
       />
       <input
@@ -76,18 +80,18 @@ function SearchBarField() {
         value={inputValue}
         onChange={(e) => handleChange(e.target.value)}
         onBlur={() => setDraftSearch(null)}
-        placeholder="Search for products..."
-        aria-label="Search for products"
-        className="w-full rounded-lg border border-white/25 bg-white/10 py-2 pl-10 pr-9 text-sm text-white placeholder:text-white/75 transition-colors focus:border-white/70 focus:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white/20"
+        placeholder="Search products..."
+        aria-label="Search products"
+        className="w-full rounded-md border border-transparent bg-[#F4F5F7] py-2 pl-9 pr-8 text-sm text-[#14171A] placeholder:text-[#5B6470] transition-colors focus:border-[#0047AB] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#0047AB]/15"
       />
       {inputValue && (
         <button
           type="button"
           onClick={handleClear}
           aria-label="Clear search"
-          className="absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 text-white/75 transition-colors hover:text-white"
+          className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer rounded p-0.5 text-[#5B6470] hover:text-[#14171A]"
         >
-          <X className="h-3.5 w-3.5" aria-hidden="true" />
+          <X className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
         </button>
       )}
     </form>
@@ -96,81 +100,176 @@ function SearchBarField() {
 
 function SearchBarFallback() {
   return (
-    <div className="order-3 relative w-full sm:order-2 sm:max-w-md sm:flex-1">
+    <div className="relative w-full">
       <Search
-        className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-white/75"
+        className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#5B6470]"
+        strokeWidth={1.75}
         aria-hidden="true"
       />
       <input
         type="search"
         readOnly
-        placeholder="Search for products..."
-        aria-label="Search for products"
-        className="w-full rounded-lg border border-white/25 bg-white/10 py-2 pl-10 pr-4 text-sm text-white placeholder:text-white/75 focus:outline-none"
+        placeholder="Search products..."
+        aria-label="Search products"
+        className="w-full rounded-md border border-transparent bg-[#F4F5F7] py-2 pl-9 pr-4 text-sm text-[#14171A] placeholder:text-[#5B6470]"
       />
     </div>
   );
 }
 
-function HeaderCartLink() {
-  const hydrated = useCartHydrated();
+function HeaderActions() {
+  const cartHydrated = useCartHydrated();
+  const wishlistHydrated = useWishlistHydrated();
   const totalQuantity = useCartStore((state) =>
     state.items.reduce((sum, item) => sum + item.quantity, 0),
   );
+  const openDrawer = useCartStore((state) => state.openDrawer);
+  const wishlistCount = useWishlistStore((state) => state.ids.length);
 
   return (
-    <Link
-      href="/cart"
-      className="order-2 inline-flex items-center gap-2 rounded-lg bg-[#002B5A] px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/10 transition-colors hover:bg-[#002045] sm:order-3"
-    >
-      <ShoppingCart className="h-4 w-4" aria-hidden="true" />
-      <span>Cart</span>
-      {hydrated && totalQuantity > 0 && (
-        <span
-          aria-label={`${totalQuantity} items in cart`}
-          className="inline-flex min-w-5 items-center justify-center rounded-full bg-white px-1.5 py-0.5 text-xs font-bold leading-none text-[#002B5A]"
-        >
-          {totalQuantity}
-        </span>
-      )}
-    </Link>
+    <div className="flex items-center gap-1.5 sm:gap-2">
+      <Link
+        href="/wishlist"
+        aria-label="Wishlist"
+        className="relative inline-flex h-9 w-9 items-center justify-center rounded-md text-[#14171A] transition-colors hover:bg-[#F4F5F7] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047AB]"
+      >
+        <Heart className="h-[18px] w-[18px]" strokeWidth={1.75} aria-hidden="true" />
+        {wishlistHydrated && wishlistCount > 0 && (
+          <span
+            aria-label={`${wishlistCount} saved items`}
+            className="absolute -right-0.5 -top-0.5 inline-flex min-w-4 items-center justify-center rounded-full bg-[#0047AB] px-1 text-[10px] font-semibold leading-4 tabular-nums text-white"
+          >
+            {wishlistCount}
+          </span>
+        )}
+      </Link>
+
+      <button
+        type="button"
+        onClick={openDrawer}
+        aria-label="Open cart"
+        className="relative inline-flex h-9 cursor-pointer items-center gap-2 rounded-md bg-[#14171A] px-3 text-sm font-medium text-white transition-colors hover:bg-[#272C32] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0047AB]"
+      >
+        <ShoppingBag className="h-4 w-4" strokeWidth={1.75} aria-hidden="true" />
+        <span className="hidden sm:inline">Cart</span>
+        {cartHydrated && totalQuantity > 0 && (
+          <span
+            aria-label={`${totalQuantity} items in cart`}
+            className="inline-flex min-w-5 items-center justify-center rounded-full bg-[#0047AB] px-1.5 py-0.5 text-[11px] font-semibold leading-none tabular-nums text-white"
+          >
+            {totalQuantity}
+          </span>
+        )}
+      </button>
+    </div>
   );
 }
 
 export function Header() {
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   return (
-    <header className="sticky top-0 z-30 border-b border-white/10 bg-[#0758A8] text-white shadow-sm">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:flex-nowrap sm:gap-6 sm:px-6">
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2.5 text-white transition-opacity hover:opacity-90"
-        >
-          <svg
-            viewBox="0 0 24 22"
-            className="h-5 w-auto shrink-0"
-            aria-hidden="true"
+    <header className="sticky top-0 z-30 border-b border-[#E5E7EB] bg-white/95 backdrop-blur-sm">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center gap-8">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 text-[#14171A] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#0047AB]"
           >
-            <rect x="2" y="2" width="20" height="4.5" fill="#FFFFFF" />
-            <rect
-              x="9.75"
-              y="8"
-              width="4.5"
-              height="12"
-              fill="#FFFFFF"
-              fillOpacity="0.82"
-            />
-          </svg>
-          <span className="text-xl font-bold tracking-[-0.03em]">
-            Trove
-          </span>
-        </Link>
+            <svg
+              viewBox="0 0 24 22"
+              className="h-[18px] w-auto shrink-0"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2" width="20" height="4.5" fill="#14171A" />
+              <rect x="9.75" y="8" width="4.5" height="12" fill="#0047AB" />
+            </svg>
+            <span className="text-[19px] font-bold tracking-[-0.03em]">
+              Trove
+            </span>
+          </Link>
 
-        <Suspense fallback={<SearchBarFallback />}>
-          <SearchBarField />
-        </Suspense>
+          <nav aria-label="Main navigation" className="hidden items-center gap-6 md:flex">
+            {NAV_LINKS.map((link) => {
+              const active =
+                link.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`text-sm font-medium whitespace-nowrap transition-colors ${
+                    active
+                      ? "text-[#0047AB]"
+                      : "text-[#5B6470] hover:text-[#14171A]"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
 
-        <HeaderCartLink />
+        <div className="hidden max-w-sm flex-1 md:block">
+          <Suspense fallback={<SearchBarFallback />}>
+            <SearchBarField />
+          </Suspense>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <HeaderActions />
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileMenuOpen}
+            className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md text-[#14171A] hover:bg-[#F4F5F7] md:hidden"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
+            )}
+          </button>
+        </div>
       </div>
+
+      {mobileMenuOpen && (
+        <div className="border-t border-[#E5E7EB] bg-white px-4 pb-4 pt-3 md:hidden">
+          <Suspense fallback={<SearchBarFallback />}>
+            <SearchBarField onNavigate={() => setMobileMenuOpen(false)} />
+          </Suspense>
+          <nav aria-label="Mobile navigation" className="mt-3 flex flex-col gap-1">
+            {NAV_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-md px-3 py-2 text-sm font-medium text-[#14171A] hover:bg-[#F4F5F7]"
+              >
+                {link.label}
+              </Link>
+            ))}
+            <Link
+              href="/wishlist"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-md px-3 py-2 text-sm font-medium text-[#14171A] hover:bg-[#F4F5F7]"
+            >
+              Wishlist
+            </Link>
+            <Link
+              href="/cart"
+              onClick={() => setMobileMenuOpen(false)}
+              className="rounded-md px-3 py-2 text-sm font-medium text-[#14171A] hover:bg-[#F4F5F7]"
+            >
+              Cart
+            </Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

@@ -9,7 +9,7 @@ export function StarRating({ rating }: StarRatingProps) {
 
   return (
     <div
-      className="flex items-center gap-1"
+      className="flex items-center gap-0.5"
       aria-label={`Rated ${rating} out of 5`}
     >
       {[1, 2, 3, 4, 5].map((star) => (
@@ -17,9 +17,10 @@ export function StarRating({ rating }: StarRatingProps) {
           key={star}
           className={
             star <= filledStars
-              ? "h-4 w-4 fill-[#1C4166] text-[#1C4166]"
-              : "h-4 w-4 fill-slate-200 text-slate-200"
+              ? "h-3.5 w-3.5 fill-[#14171A] text-[#14171A]"
+              : "h-3.5 w-3.5 fill-[#E5E7EB] text-[#E5E7EB]"
           }
+          strokeWidth={1.5}
           aria-hidden="true"
         />
       ))}

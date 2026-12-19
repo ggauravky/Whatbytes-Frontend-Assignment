@@ -1,6 +1,6 @@
 # Trove
 
-Curated tech, apparel, and everyday essentials e-commerce storefront built with Next.js App Router, TypeScript, Tailwind CSS, and Zustand.
+Modern e-commerce storefront for curated tech, apparel, and home essentials built with Next.js App Router, TypeScript, Tailwind CSS v4, and Zustand.
 
 ## Live Demo
 
@@ -8,32 +8,33 @@ Curated tech, apparel, and everyday essentials e-commerce storefront built with 
 
 ## Features
 
-- **Product Listing UI**: Responsive storefront grid (3 columns on desktop, 2 on tablet, 1 on mobile) with a featured 2-column `Smartphone` spotlight card.
-- **Search & Filtering**: Case-insensitive product title search, synchronized category radio filters (`All`, `Electronics`, `Clothing`, `Home`), synchronized price slider (`0`–`1000`) and price input (`0`–`5000`), URL query persistence (`?search=...&category=...&maxPrice=...`), and empty-state reset.
-- **Product Detail Page (`/product/[id]`)**: Displays product image, category, title, price, rating, description, quantity selector, `Add to Cart`, and `notFound()` handling for invalid IDs.
-- **Shopping Cart (`/cart`)**: Persistent Zustand cart backed by `localStorage` with quantity merging, item increment/decrement, removal, clear cart, live header count badge, and order summary totals.
+- **Curated Storefront (`/`)**: Compact hero spotlight, single consolidated filter sidebar (collapsible drawer on mobile), 12 products across `Electronics`, `Clothing`, and `Home`, studio image wells, sale badges, wishlist toggles, and quick-add buttons.
+- **URL-Synced Search, Filters & Sorting**: Case-insensitive search (name and category), category filters with counts, unified catalog-derived max price slider and numeric input (`$0`–`$700`), on-sale filter, sort dropdown (*Featured*, *Price: Low to high*, *Price: High to low*, *Top rated*), dismissible filter chips, and reset.
+- **Product Detail Page (`/product/[id]`)**: Breadcrumbs, gallery switcher, variant selection synced to cart item keys, stock indicator, highlights, specification tiles, related products, and branded 404 fallback.
+- **Cart Drawer & Full Cart (`/cart`)**: Slide-over cart drawer, variant-aware quantity merging, free-shipping progress bar (`$150` threshold), promo codes (`SAVE10`, `WELCOME15`), itemized totals, and `localStorage` persistence.
+- **Mock Checkout & Order History (`/checkout`)**: Client-side validated demo order form, confirmation view, and recent orders saved locally (no real payments processed).
+- **Wishlist (`/wishlist`)**: Persistent saved items grid with move-to-cart and remove actions.
+- **Company Pages & SEO**: `/about`, `/contact` (client-side demo form), OpenGraph/Twitter metadata, `sitemap.xml`, and `robots.txt`.
 
 ## Tech Stack
 
-- [Next.js 16](https://nextjs.org/) (App Router)
-- [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
-- [Tailwind CSS v4](https://tailwindcss.com/)
-- [Zustand](https://zustand-demo.pmnd.rs/)
-- [Lucide React](https://lucide.dev/)
-- [ESLint](https://eslint.org/)
+- Next.js 16 (App Router)
+- React 19 & TypeScript
+- Tailwind CSS v4
+- Zustand (`persist` with `localStorage`)
+- Lucide React
+- ESLint
 
 ## Local Setup
-
-Install dependencies and run the development server:
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000).
 
-### Available Scripts
+### Scripts
 
 - `npm run dev` — Start development server
 - `npm run build` — Build production bundle
@@ -42,24 +43,34 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Deployment
 
-Ready for zero-config deployment on Vercel (`npm run build`). No environment variables, database, or external API keys are required.
+Zero-config Vercel deployment (`npm run build`) with no required environment variables or external services. After renaming the GitHub repo to `trove-store`, update your remote and optionally enable Git auto-deploys:
+
+```bash
+git remote set-url origin https://github.com/ggauravky/trove-store.git
+vercel git connect --project trove-store
+```
 
 ## Project Structure
 
 ```text
-public/
-  images/               Studio product images
+public/images/          12 studio product photographs
 src/
   app/
+    about/              /about route
     cart/               /cart route
+    checkout/           /checkout route with order history
+    contact/            /contact route
     product/[id]/       /product/[id] route and not-found boundary
-    globals.css         Global theme tokens and Tailwind setup
-    icon.svg            App favicon
-    layout.tsx          Root layout with Header and Footer
-    page.tsx            Homepage route
-  components/           Header, Sidebar, Storefront, ProductCard, CartContent, Footer, etc.
-  data/                 Static product catalog and categories
-  store/                Zustand cart store with localStorage persistence
+    wishlist/           /wishlist route
+    globals.css         Theme tokens, typography, and slider styles
+    icon.svg            Geometric Trove favicon
+    layout.tsx          Root layout, metadata, Header, Footer, CartDrawer, Toaster
+    page.tsx            Storefront route
+    robots.ts           robots.txt route
+    sitemap.ts          sitemap.xml route
+  components/           Reusable storefront, drawer, filter, cart, checkout, and form UI
+  data/                 Static 12-item product catalog
+  store/                Zustand stores (cart, wishlist, orders, toast)
   types/                Shared TypeScript interfaces
-  utils/                Filter URL helpers and currency formatting
+  utils/                Filter, sorting, pricing, and currency helpers
 ```

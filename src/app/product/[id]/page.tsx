@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import { ProductPurchaseControls } from "@/components/ProductPurchaseControls";
-import { StarRating } from "@/components/StarRating";
+import { ProductCard } from "@/components/ProductCard";
+import { ProductDetailClient } from "@/components/ProductDetailClient";
 import { products } from "@/data/products";
-import { formatPrice } from "@/utils/format";
 
 interface ProductPageProps {
   params: Promise<{ id: string }>;
@@ -25,6 +22,11 @@ export async function generateMetadata({
   return {
     title: product.name,
     description: product.description,
+    openGraph: {
+      title: `${product.name} | Trove`,
+      description: product.description,
+      images: [{ url: product.image, alt: product.name }],
+    },
   };
 }
 
@@ -36,57 +38,55 @@ export default async function ProductPage({ params }: ProductPageProps) {
     notFound();
   }
 
+  const related = products
+    .filter((item) => item.category === product.category && item.id !== product.id)
+    .slice(0, 3);
+
   return (
-    <div className="space-y-6">
-      <Link
-        href="/"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#1C4166] hover:text-[#0758A8]"
-      >
-        <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-        <span>Back to Products</span>
-      </Link>
+    <div className="space-y-12">
+      <nav aria-label="Breadcrumb" className="text-xs text-[#5B6470]">
+        <ol className="flex flex-wrap items-center gap-2">
+          <li>
+            <Link href="/" className="hover:text-[#14171A]">
+              Shop
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li>
+            <Link
+              href={`/?category=${encodeURIComponent(product.category)}`}
+              className="hover:text-[#14171A]"
+            >
+              {product.category}
+            </Link>
+          </li>
+          <li aria-hidden="true">/</li>
+          <li className="font-medium text-[#14171A]">{product.name}</li>
+        </ol>
+      </nav>
 
-      <div className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
-        <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-slate-50/70 p-6">
-          <Image
-            src={product.image}
-            alt={product.name}
-            width={400}
-            height={400}
-            priority
-            className="max-h-72 w-auto object-contain mix-blend-multiply sm:max-h-80"
-          />
-        </div>
+      <ProductDetailClient product={product} />
 
-        <div className="flex flex-col items-start">
-          <span className="rounded-full bg-[#0758A8]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#0758A8]">
-            {product.category}
-          </span>
-
-          <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[#1C4166] sm:text-3xl">
-            {product.name}
-          </h1>
-
-          <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">
-            {formatPrice(product.price)}
-          </p>
-
-          <div className="mt-3 flex items-center gap-2">
-            <StarRating rating={product.rating} />
-            <span className="text-xs font-medium text-slate-500">
-              {product.rating} / 5
-            </span>
+      {related.length > 0 && (
+        <section className="border-t border-[#E5E7EB] pt-10">
+          <div className="mb-6 flex items-baseline justify-between gap-4">
+            <h2 className="text-lg font-semibold tracking-tight text-[#14171A]">
+              More in {product.category}
+            </h2>
+            <Link
+              href={`/?category=${encodeURIComponent(product.category)}`}
+              className="text-sm font-medium text-[#0047AB] hover:underline"
+            >
+              View all
+            </Link>
           </div>
-
-          <p className="mt-4 text-sm leading-relaxed text-slate-600">
-            {product.description}
-          </p>
-
-          <div className="mt-6 w-full border-t border-slate-100 pt-2">
-            <ProductPurchaseControls product={product} />
+          <div className="grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {related.map((item) => (
+              <ProductCard key={item.id} product={item} />
+            ))}
           </div>
-        </div>
-      </div>
+        </section>
+      )}
     </div>
   );
 }

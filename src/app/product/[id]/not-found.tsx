@@ -2,16 +2,18 @@ import Link from "next/link";
 
 export default function ProductNotFound() {
   return (
-    <div className="mx-auto max-w-md rounded-xl border border-slate-100 bg-white p-8 text-center shadow-sm">
-      <h1 className="text-xl font-bold text-[#1C4166]">Product not found</h1>
-      <p className="mt-2 text-sm text-slate-500">
-        The product you are looking for does not exist or may have been removed.
+    <div className="mx-auto max-w-md rounded-lg bg-[#F4F5F7] p-10 text-center">
+      <h1 className="text-xl font-semibold text-[#14171A]">
+        Product not found
+      </h1>
+      <p className="mt-2 text-sm text-[#5B6470]">
+        This item is unavailable or the link may be out of date.
       </p>
       <Link
         href="/"
-        className="mt-5 inline-block rounded-lg bg-[#0758A8] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#054A8F]"
+        className="mt-6 inline-block rounded-md bg-[#14171A] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#272C32]"
       >
-        Back to Products
+        Back to shop
       </Link>
     </div>
   );
