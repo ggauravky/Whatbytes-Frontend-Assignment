@@ -1,14 +1,14 @@
-# Whatbytes Frontend Assignment
+# Trove
 
-Responsive e-commerce storefront built with Next.js App Router, TypeScript, Tailwind CSS, and Zustand for the Whatbytes Frontend Developer Intern assignment.
+Curated tech, apparel, and everyday essentials e-commerce storefront built with Next.js App Router, TypeScript, Tailwind CSS, and Zustand.
 
 ## Live Demo
 
-- Live URL: [https://whatbytes-frontend-assignment-gamma.vercel.app](https://whatbytes-frontend-assignment-gamma.vercel.app)
+- Live URL: [https://trove-store-alpha.vercel.app](https://trove-store-alpha.vercel.app)
 
 ## Features
 
-- **Product Listing UI**: Responsive storefront grid (3 columns on desktop, 2 on tablet, 1 on mobile) with a featured 2-column `Smartphone` card matching the reference design.
+- **Product Listing UI**: Responsive storefront grid (3 columns on desktop, 2 on tablet, 1 on mobile) with a featured 2-column `Smartphone` spotlight card.
 - **Search & Filtering**: Case-insensitive product title search, synchronized category radio filters (`All`, `Electronics`, `Clothing`, `Home`), synchronized price slider (`0`–`1000`) and price input (`0`–`5000`), URL query persistence (`?search=...&category=...&maxPrice=...`), and empty-state reset.
 - **Product Detail Page (`/product/[id]`)**: Displays product image, category, title, price, rating, description, quantity selector, `Add to Cart`, and `notFound()` handling for invalid IDs.
 - **Shopping Cart (`/cart`)**: Persistent Zustand cart backed by `localStorage` with quantity merging, item increment/decrement, removal, clear cart, live header count badge, and order summary totals.
@@ -47,8 +47,6 @@ Ready for zero-config deployment on Vercel (`npm run build`). No environment var
 ## Project Structure
 
 ```text
-docs/
-  reference.png         Official assignment UI reference
 public/
   images/               Studio product images
 src/

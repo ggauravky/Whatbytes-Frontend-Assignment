@@ -15,7 +15,7 @@ export function Footer() {
                 Electronics
               </Link>
             </div>
-            <p className="mt-6 text-xs text-white/75">© 2026 Whatbytes</p>
+            <p className="mt-6 text-xs text-white/75">© 2026 Trove</p>
           </div>
 
           <div>

@@ -74,7 +74,7 @@ export const useCartStore = create<CartState>()(
         ),
     }),
     {
-      name: "whatbytes-cart",
+      name: "trove-cart",
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ items: state.items }),
     },

@@ -146,25 +146,22 @@ export function Header() {
           className="inline-flex items-center gap-2.5 text-white transition-opacity hover:opacity-90"
         >
           <svg
-            viewBox="0 0 28 22"
+            viewBox="0 0 24 22"
             className="h-5 w-auto shrink-0"
             aria-hidden="true"
           >
-            <polygon
-              points="6.3,20 10.7,20 16.2,2 11.8,2"
+            <rect x="2" y="2" width="20" height="4.5" fill="#FFFFFF" />
+            <rect
+              x="9.75"
+              y="8"
+              width="4.5"
+              height="12"
               fill="#FFFFFF"
-              fillOpacity="0.72"
+              fillOpacity="0.82"
             />
-            <polygon
-              points="17.3,20 21.7,20 27.2,2 22.8,2"
-              fill="#FFFFFF"
-              fillOpacity="0.72"
-            />
-            <polygon points="0.8,2 5.2,2 10.7,20 6.3,20" fill="#FFFFFF" />
-            <polygon points="11.8,2 16.2,2 21.7,20 17.3,20" fill="#FFFFFF" />
           </svg>
           <span className="text-xl font-bold tracking-[-0.03em]">
-            Whatbytes
+            Trove
           </span>
         </Link>
 

@@ -5,10 +5,10 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "Whatbytes Store",
-    template: "%s | Whatbytes Store",
+    default: "Trove",
+    template: "%s | Trove",
   },
-  description: "Frontend Developer Intern assignment storefront.",
+  description: "Curated tech, apparel, and everyday essentials storefront.",
 };
 
 export default function RootLayout({
