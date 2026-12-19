@@ -46,8 +46,8 @@ export default async function ProductPage({ params }: ProductPageProps) {
         <span>Back to Products</span>
       </Link>
 
-      <div className="grid grid-cols-1 items-center gap-8 rounded-xl border border-slate-100 bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
-        <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-white p-4">
+      <div className="grid grid-cols-1 items-center gap-8 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm md:grid-cols-2 md:p-8">
+        <div className="flex aspect-[4/3] items-center justify-center rounded-xl bg-slate-50/70 p-6">
           <Image
             src={product.image}
             alt={product.name}
@@ -59,15 +59,15 @@ export default async function ProductPage({ params }: ProductPageProps) {
         </div>
 
         <div className="flex flex-col items-start">
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#0758A8]">
+          <span className="rounded-full bg-[#0758A8]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#0758A8]">
             {product.category}
           </span>
 
-          <h1 className="mt-1.5 text-2xl font-bold tracking-tight text-[#1C4166] sm:text-3xl">
+          <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-[#1C4166] sm:text-3xl">
             {product.name}
           </h1>
 
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+          <p className="mt-2 text-2xl font-bold tabular-nums text-slate-900">
             {formatPrice(product.price)}
           </p>
 
@@ -82,7 +82,7 @@ export default async function ProductPage({ params }: ProductPageProps) {
             {product.description}
           </p>
 
-          <div className="w-full">
+          <div className="mt-6 w-full border-t border-slate-100 pt-2">
             <ProductPurchaseControls product={product} />
           </div>
         </div>

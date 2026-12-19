@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Minus, Plus } from "lucide-react";
+import Link from "next/link";
+import { Check, Minus, Plus } from "lucide-react";
 import { useCartStore } from "@/store/cartStore";
 import type { Product } from "@/types";
 
@@ -60,10 +61,24 @@ export function ProductPurchaseControls({
       <button
         type="button"
         onClick={handleAddToCart}
-        className="flex-1 cursor-pointer rounded-lg bg-[#0758A8] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#054A8F] sm:flex-none sm:min-w-[180px]"
+        className={`inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-lg px-6 py-2.5 text-sm font-medium text-white transition-colors sm:flex-none sm:min-w-[180px] ${
+          added
+            ? "bg-emerald-600 hover:bg-emerald-700"
+            : "bg-[#0758A8] hover:bg-[#054A8F]"
+        }`}
       >
-        {added ? "Added to Cart" : "Add to Cart"}
+        {added && <Check className="h-4 w-4" aria-hidden="true" />}
+        <span>{added ? "Added to Cart" : "Add to Cart"}</span>
       </button>
+
+      {added && (
+        <Link
+          href="/cart"
+          className="text-sm font-medium text-[#0758A8] underline-offset-4 hover:underline"
+        >
+          View Cart
+        </Link>
+      )}
     </div>
   );
 }

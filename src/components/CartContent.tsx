@@ -34,7 +34,7 @@ export function CartContent() {
         <h1 className="text-2xl font-bold tracking-tight text-[#1C4166]">
           Shopping Cart
         </h1>
-        <div className="rounded-xl border border-slate-100 bg-white p-10 text-center shadow-sm">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-10 text-center shadow-sm">
           <ShoppingCart
             className="mx-auto h-10 w-10 text-slate-300"
             aria-hidden="true"
@@ -79,12 +79,12 @@ export function CartContent() {
           {items.map(({ product, quantity }) => (
             <article
               key={product.id}
-              className="flex flex-col gap-4 rounded-xl border border-slate-100 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
+              className="flex flex-col gap-4 rounded-2xl border border-slate-200/80 bg-white p-4 shadow-sm sm:flex-row sm:items-center sm:justify-between"
             >
               <div className="flex items-center gap-4">
                 <Link
                   href={`/product/${product.id}`}
-                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg border border-slate-100 bg-white p-1.5"
+                  className="flex h-20 w-20 shrink-0 items-center justify-center rounded-xl bg-slate-50/70 p-2"
                 >
                   <Image
                     src={product.image}
@@ -155,7 +155,7 @@ export function CartContent() {
           ))}
         </div>
 
-        <aside className="rounded-xl border border-slate-100 bg-white p-6 shadow-sm">
+        <aside className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm lg:sticky lg:top-24">
           <h2 className="text-lg font-bold text-[#1C4166]">Order Summary</h2>
 
           <div className="mt-4 space-y-3 text-sm">
